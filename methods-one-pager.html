@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MiWay Transit Optimizer - methods one-pager</title>
+<style>
+  @page { size: letter; margin: 28pt 28pt 26pt 28pt; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Selawik", system-ui, sans-serif;
+    font-size: 7.3pt;
+    line-height: 1.38;
+    color: #1a1a2e;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1 {
+    font-size: 12.5pt;
+    color: #0f2a43;
+    margin: 0 0 3pt 0;
+    letter-spacing: 0.1pt;
+  }
+  .standfirst {
+    font-style: italic;
+    color: #112233;
+    margin: 0 0 10pt 0;
+  }
+  h2 {
+    font-size: 8.8pt;
+    color: #0f2a43;
+    margin: 15pt 0 6pt 0;
+    padding-bottom: 2.5pt;
+    border-bottom: 1px solid #c8d4e0;
+  }
+  .nowrap { white-space: nowrap; }
+  h2:first-of-type { margin-top: 4pt; }
+  p { margin: 0 0 5pt 0; }
+  ul, ol { margin: 0 0 4pt 0; padding-left: 14pt; }
+  li { margin: 0 0 6pt 0; }
+  strong { color: #0f2a43; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 7.2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 2pt 0 4pt 0; }
+  thead th {
+    text-align: left;
+    font-size: 7pt;
+    font-weight: 600;
+    color: #112233;
+    background: #eef3f8;
+    border-bottom: 1.2pt solid #0f2a43;
+    padding: 3pt 4pt;
+  }
+  tbody td {
+    font-size: 7pt;
+    line-height: 1.46;
+    vertical-align: top;
+    border-bottom: 1px solid #c8d4e0;
+    padding: 4.6pt 4pt;
+  }
+  tbody td:nth-child(1) { width: 28.6%; }
+  tbody td:nth-child(2) { width: 27.7%; }
+  tbody td:nth-child(3) { width: 43.7%; }
+  thead th:nth-child(1) { width: 28.6%; }
+  thead th:nth-child(2) { width: 27.7%; }
+  thead th:nth-child(3) { width: 43.7%; }
+  tbody td:nth-child(2) { font-weight: 600; color: #0f2a43; }
+  .footer { margin-top: 10pt; }
+</style>
+</head>
+<body>
+
+<h1>MiWay Transit Optimizer &mdash; methods one-pager</h1>
+<p class="standfirst">A one-page summary for professors, municipal staff, and referees. Every number below is
+mechanically verified against a repository artifact (<code>verify_uni_docs.py</code>); the two frozen public
+artifacts are linked. Companion to the full methods appendix in the project repo.</p>
+
+<h2>The question</h2>
+<p>MiWay (Mississauga, pop. ~700k) publishes timetables and a real-time feed, but no agency publishes where riders
+actually lose time. One question drives the project: <strong>where does the promise of the timetable break down, by
+how much, and can it be fixed without new service?</strong> &mdash; answered with a measurement pipeline, a formal
+optimization model, and pre-registered falsifiable predictions scored mechanically.</p>
+
+<h2>Data</h2>
+<ul>
+  <li><strong>Live GTFS-RT collection.</strong> A personal always-on collector polls the VehiclePositions +
+  TripUpdates feeds around the clock since 2026-08-17 (cloud VPS since Sept 9); <strong><span class="nowrap">210,000+</span> polls at <span class="nowrap">99.6%</span>
+  success</strong>, <strong><span class="nowrap">13M+</span> unique departures observed</strong>.</li>
+  <li><strong>Public timetable vintages,</strong> frozen and SHA-256 hashed before and after the Sept 7, 2026
+  schedule changeover, so every before/after comparison is pinned to exact feed bytes.</li>
+  <li><strong>Primary field data.</strong> 399 on-board rider check-ins across 14 routes, personally collected and
+  published as a frozen sample &mdash; used to audit the vendor's automatic passenger counters (APC). The live log
+  behind the display-lag share holds 564, of which 410 usable.</li>
+  <li><strong>Published dataset</strong> (Zenodo, DOI 10.5281/zenodo.22820449): a seed-pinned 250k-row
+  observed-lateness sample plus the full dated-actuals corpus.</li>
+</ul>
+
+<h2>Method</h2>
+<ol>
+  <li><strong>Measure.</strong> Record every observed departure against the scheduled timetable (recorded
+  departures only &mdash; vendor forecasts are excluded because they are early by construction). Derived views:
+  lateness distributions, early-departure shares, ghost (never-run) trips, realized transfer waits at every timed
+  connection.</li>
+  <li><strong>Optimize.</strong> A CP-SAT (OR-Tools) model proposes small timetable shifts (&plusmn;5 min per route)
+  minimizing weighted transfer waits, with hard equity constraints capping how much any ward can get worse. Every
+  result ships with per-ward constraint status and a reproducible planner package.</li>
+  <li><strong>Pre-register, then score.</strong> Predictions of the Sept 7 changeover's effects were committed with
+  numeric falsification bands <strong>before</strong> the change, frozen with SHA-256 manifests; a mechanical
+  scorecard grades them &mdash; misses published alongside hits.</li>
+</ol>
+
+<h2>Key findings (frozen cuts, plus the current ghost window, not estimates from memory)</h2>
+<table>
+  <thead>
+    <tr><th>Finding</th><th>Number</th><th>Basis</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Early departures at school stops fell after the changeover</td>
+      <td>62% &rarr; 39%</td>
+      <td>pre-registered prediction, confirmed (v4 freeze)</td>
+    </tr>
+    <tr>
+      <td>Ghost trips after the changeover</td>
+      <td>1-in-255 of verifiable trips</td>
+      <td>121 of 30,848 (v4 freeze)</td>
+    </tr>
+    <tr>
+      <td>Ghost rate, current window</td>
+      <td>about 1-in-200</td>
+      <td>1,457 never-run of 285,153 verifiable trips, 58 complete service days 2026-08-28 to 2026-11-19
+      (re-derived 2026-11-21)</td>
+    </tr>
+    <tr>
+      <td>Ghost-trip estimate, self-caught and publicly corrected</td>
+      <td>1-in-32 &rarr; 1-in-60</td>
+      <td>published correction + vintage audit</td>
+    </tr>
+    <tr>
+      <td>Modeled wait reduction from re-timing (simulated)</td>
+      <td>~9,700 passenger-min/weekday</td>
+      <td>CP-SAT plan; wins on 500/500 simulated days built from real observed lateness; pilot pending</td>
+    </tr>
+    <tr>
+      <td>APC reliability (personal audit vs vendor sensors)</td>
+      <td>74% of load changes show no display change</td>
+      <td>410 usable ride-along check-ins of 564 logged</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Known limits (stated, not buried)</h2>
+<ul>
+  <li>The optimizer result is a <strong>model</strong> result on a static schedule; every quotation carries the
+  honest validation (Monte Carlo over observed lateness, worst-case sensitivity), and a field pilot is the required
+  next step.</li>
+  <li>Boardings outside APC-equipped routes are calibrated estimates, kept separate from measured lower bounds.</li>
+  <li>The ghost-rate detector changed vintage mid-window (documented); the pre- and post-change rates are not
+  directly comparable without the audit.</li>
+</ul>
+
+<h2>Reproduce it</h2>
+<p class="footer">The public demo replays 25 frozen API snapshots from the live system &mdash; every view labels its
+evidence basis; its footer links the exact commit and dataset DOI behind the numbers on screen. The methods appendix
+documents every script and artifact hash. Demo: tapl1338.github.io/miway-findings/demo &middot; Dataset:
+doi.org/10.5281/zenodo.22820449 &middot; Findings: github.com/Tapl1338/miway-findings</p>
+
+</body>
+</html>

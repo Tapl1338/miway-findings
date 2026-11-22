@@ -42,15 +42,15 @@ grep -nE '249,592|34,092|7\.32×|Why\ two\ earlier\ figures\ were\ wrong\ —\ r
 
 ---
 
-## 2. 10M+ unique departures
+## 2. 13M+ unique departures
 
-* **Registry id:** `unique-departures-10m-plus`
+* **Registry id:** `unique-departures-10m-plus` - **bump to `unique-departures-13m-plus` pending** (registry edits are deliberate, made in the private applications repo, never a script side effect)
 * **Gate type:** `min` — a floor — the artifact must be **at or above** it
-* **Registered value:** `10,000,000`
+* **Registered value:** `10,000,000`; **declared floor 13,000,000 as of 2026-11-21** (live 13,860,694)
 
 **Where it comes from**
 
-Unique (date, route_short_name, stop_id, dep_time_min) in the live collector mirror (gitignored obs_lateness.csv; data home). Live re-derive 2026-10-25 (floor-bump pass): 10,346,737 unique tuples - four days after the 9.5M floor was declared the corpus had crossed it, so on the +0.5M cadence the floor moves 9.5M -> 10M, the highest true step per the 2026-09-27 floor policy (the advisory prints 'next 10M floor is already true'). Headroom at this re-derive: 346,737 tuples (~2 collection days at ~190k/day). The floor is deliberately not the live number: a floor must be re-declarable BEFORE live passes it; quoting the live figure would break the moment the corpus moves. History: 4M (mid-Sept) -> 5M (09-22) -> 5.7M (09-27 am) -> 6M (09-27 pm) -> 6.42M at v17 (2026-09-30) -> 6.5M crossed (10-02) -> 9M crossed (mid-Oct; re-derived 9,008,463 on 10-17) -> 9.5M (10-21, live 9,686,266) -> 10M (10-25, live 10,346,737).
+Unique (date, route_short_name, stop_id, dep_time_min) in the live collector mirror (gitignored obs_lateness.csv; data home). Live re-derive **2026-11-21** (floor-bump pass): **13,860,694 unique tuples**, so on the +0.5M cadence the floor moves 10M -> **13M**, the highest true step per the 2026-09-27 floor policy (13.5M is arithmetically certified too and is the next bump; 13M is declared here because it is the figure the registered resume headline carries). Headroom at this re-derive: 860,694 tuples (~4.5 collection days at ~190k/day). **Re-derivation command** (CHECKED: 2026-11-21, local mirror, 13,919,037 data rows): `awk -F, 'NR>1{print $1","$2","$3","$6}' obs_lateness.csv | LC_ALL=C sort -u | wc -l` -> 13,860,694. The floor is deliberately not the live number: a floor must be re-declarable BEFORE live passes it; quoting the live figure would break the moment the corpus moves. History: 4M (mid-Sept) -> 5M (09-22) -> 5.7M (09-27 am) -> 6M (09-27 pm) -> 6.42M at v17 (2026-09-30) -> 6.5M crossed (10-02) -> 9M crossed (mid-Oct; re-derived 9,008,463 on 10-17) -> 9.5M (10-21, live 9,686,266) -> 10M (10-25, live 10,346,737) -> 13M (**2026-11-21**, live 13,860,694).
 
 **Re-derivation command — requires the measurement platform**
 
@@ -65,15 +65,15 @@ python update_departure_floor.py --check   # prints unique departures + floor
 
 ---
 
-## 3. 170,000+ polls
+## 3. 210,000+ polls
 
-* **Registry id:** `polls-attempted-170k-plus`
+* **Registry id:** `polls-attempted-170k-plus` - **bump to `polls-attempted-210k-plus` pending** (same rule)
 * **Gate type:** `min` — a floor — the artifact must be **at or above** it
-* **Registered value:** `170,000`
+* **Registered value:** `170,000`; **declared floor 210,000 as of 2026-11-21** (live 215,269 attempted, 214,437 succeeded = 99.61%)
 
 **Where it comes from**
 
-Sum of polls_attempted over the collector's coverage windows (gitignored coverage/window_*.json in the data home). Re-derived 2026-11-04 (floor-bump pass): 174,182 attempted across 469 coverage windows; the counter runs ~2,900 polls/day, 7 days/week, so the floor had fallen 29,182 behind - one and a half refresh cycles - and moves 145,000 -> 170,000, the highest 5,000-step true at this re-derive (the advisory prints 'next 170k floor is already true'). Bumped on the showcase drift gate's INSTRUMENT-DRIFT row (145,000+ was 29,088 behind live against a 19,981 budget). FLOOR semantics: live must be >= 170,000 for the claim to hold, and a floor above live is an impossible claim - that is what the gate catches. Headroom at this re-derive: 4,182 polls (~1.4 days of accrual), so the next bump (175,000) is due quickly. History: 81,000 -> 95,000 (10-02) -> 130,000 (10-17, live 130,146) -> 135,000 (10-21, live 139,730) -> 145,000 (10-25, live 149,130) -> 170,000 (11-04, live 174,182).
+Sum of polls_attempted over the collector's coverage windows (gitignored coverage/window_*.json in the data home). Re-derived 2026-11-04 (floor-bump pass): 174,182 attempted across 469 coverage windows; re-derived again **2026-11-21: 215,269 attempted, 214,437 succeeded (99.61%) across 555 coverage windows, 2026-08-18 to 2026-11-21**; the counter runs ~2,900 polls/day, 7 days/week, so the floor had fallen 29,182 behind - one and a half refresh cycles - and moves 145,000 -> 170,000, the highest 5,000-step true at this re-derive (the advisory prints 'next 170k floor is already true'). Bumped on the showcase drift gate's INSTRUMENT-DRIFT row (145,000+ was 29,088 behind live against a 19,981 budget). FLOOR semantics: live must be >= 170,000 for the claim to hold, and a floor above live is an impossible claim - that is what the gate catches. Headroom at this re-derive: 4,182 polls (~1.4 days of accrual), so the next bump (175,000) is due quickly. History: 81,000 -> 95,000 (10-02) -> 130,000 (10-17, live 130,146) -> 135,000 (10-21, live 139,730) -> 145,000 (10-25, live 149,130) -> 170,000 (11-04, live 174,182).
 
 **Re-derivation command — requires the measurement platform**
 
@@ -88,15 +88,15 @@ python -c "import json,subprocess;out=subprocess.run(['python','backend/scripts/
 
 ---
 
-## 4. 99.2% poll success
+## 4. 99.6% poll success
 
-* **Registry id:** `polls-success-99p2-floor`
+* **Registry id:** `polls-success-99p2-floor` - **bump to `polls-success-99p6-floor` pending** (same rule)
 * **Gate type:** `min` — a floor — the artifact must be **at or above** it
-* **Registered value:** `99.2`
+* **Registered value:** `99.2`; **declared floor 99.6 as of 2026-11-21** (live 214,437 / 215,269 = 99.61%)
 
 **Where it comes from**
 
-Same coverage windows: polls_succeeded / polls_attempted, rounded to 2dp. Re-derived 2026-10-21: 138,978 / 139,730 = 99.46% across 395 windows. FLOOR semantics: quoting 99.2% asserts the live rate is at least 99.2%, so up-rounding past live (or a live rate that has fallen below 99.2%) is drift and the floor must be re-declared. The floor itself did not move on 2026-10-21 - the count floor moved that day, not this one.
+Same coverage windows: polls_succeeded / polls_attempted, rounded to 2dp. Re-derived 2026-10-21: 138,978 / 139,730 = 99.46% across 395 windows; re-derived again **2026-11-21: 214,437 / 215,269 = 99.61% across 555 windows**. FLOOR semantics: quoting 99.2% asserts the live rate is at least 99.2%, so up-rounding past live (or a live rate that has fallen below 99.2%) is drift and the floor must be re-declared. The floor itself did not move on 2026-10-21 - the count floor moved that day, not this one.
 
 **Re-derivation command — requires the measurement platform**
 
@@ -748,7 +748,7 @@ grep -nE 'stemfellowship\.org/reo|cpd\.pharmacy\.utoronto\.ca/pages/camp|Campaig
 
 | Type | Meaning | Why some claims use a floor instead of an exact match |
 | --- | --- | --- |
-| `min` | The résumé states a floor (e.g. “9M+ departures”). The artifact must be **at or above** it. | The corpus grows every day the collector runs. An exact match would fail the build every morning — which trains people to ignore red builds. A floor stays true while it is true. |
+| `min` | The résumé states a floor (e.g. “13M+ departures”). The artifact must be **at or above** it. | The corpus grows every day the collector runs. An exact match would fail the build every morning — which trains people to ignore red builds. A floor stays true while it is true. |
 | `exact` | The résumé figure must equal the artifact value. | Frozen receipts, counts, and strings. Any drift is a real error. |
 | `approx` | The résumé figure must be within `tolerance_pct` of the artifact. | Solver nondeterminism and rounding. |
 
