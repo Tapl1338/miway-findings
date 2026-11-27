@@ -12,6 +12,100 @@ collapsed into the user-visible change they produced.
 
 ---
 
+## Week of Nov 16–22, 2026
+
+### Added
+- **The poster was audited against the rubric it will be judged by**, and the audit
+  closed the gaps it exposed: all eleven Round One items scored, the title-block gap
+  verified against the board that actually exists, Figures 2–4 and the allocation hero
+  generated from committed scripts, and the copy deck written and then checked number
+  by number. Two claims did not survive that check and were dropped rather than
+  softened.
+- **The routing share got an interval instead of a point.** The share is now measured
+  with a route-clustered interval, the published value reproduced in a two-way
+  bootstrap, and precision made canonical — plus a test of whether days widen it.
+  How the method arrived here is written down rather than inferred from the code.
+- **The k band was priced before it was published.** The allocation counts were shown
+  to survive the band, the upper bound set to the published-count ceiling rather than
+  the looser forecast calibration, and the two cures for the k-level confound costed
+  separately — so the figure on the poster is the conservative one, on purpose.
+- **The winter break has a dependency-ordered rebuild runbook** and a scope sheet with
+  the rider-time correction applied, so the next service change is a checklist rather
+  than a rediscovery.
+- The [one-pager](../methods-one-pager.pdf) now builds from its own HTML source instead of
+  being patched as a PDF, which is what lets its text layer be diffed on every build.
+
+### Changed
+- **The instrument line moved to the current floors** and the claim page carries the
+  registry pass it describes — see [claim verification](claim-verification.md) for the
+  numbers and their re-derivation dates.
+
+### Fixed
+- **The crowding label does not mean what it was documented to mean:** the 20 label runs
+  to 30% of capacity, not 20%, and occupancy percentages are 20-point buckets. Both the
+  band bounds and the boardings range were corrected, and the occupancy rebuild's status
+  columns fixed alongside them.
+- A route-51 alert was read as service when presence is not service; the reading is
+  corrected rather than deleted.
+- The settled flip pair was restored (17 pax up, 15 pax down) after a rebuild had moved
+  it, and the ride row count in the turn log was corrected.
+- 27 printed-id rows repaired and the standing share regrouped by seat count; XD60
+  seating resolved at 51 with seat lookups given a single owner.
+- **Two strings in the captured API snapshots were double-encoded** (UTF-8 read as
+  cp1252), turning an em dash and a ≥ into mojibake in the demo and the JSON alike.
+  Repaired in place — each original encodes back through cp1252 to the fixed text
+  exactly — and the crowding block gained the k calibration it had been missing.
+
+## Week of Nov 9–15, 2026
+
+### Added
+- **The fallback-API lane was stood down**, with every reader of the conflict archives
+  mapped before anything was deleted. A lane that is not read is not a fallback.
+- **Route 38 was audited end to end**: its same-name stop pairs (the ones that look
+  like doubling back) mapped and explained, and its booked slack measured over a full
+  week with dwell attributed per trip segment rather than averaged across the route.
+- **Observed ride time is now stored, and the forecast is named as a forecast** — the
+  `ride_logs` column list points at the split time columns so a stored observation and
+  a prediction cannot be confused later.
+- **The end-of-month commute logging was pre-registered** before collection started, so
+  the comparison it produces cannot be chosen after seeing the result.
+
+### Changed
+- The executive brief is pinned to a single ranking build instead of re-deriving its
+  ordering on each read.
+
+### Fixed
+- `inf` stopped returning 500s, and the ledger's lost windows were recovered rather
+  than dropped from the record.
+- The minute and hour units in the crowding checks were corrected.
+
+## Week of Nov 2–8, 2026
+
+### Added
+- **The GTFS board is now pinned per service date**, and observed lateness was rebuilt
+  across 83 days on that basis. The rebuild settled a question the archive could not:
+  the 27 Oct – 1 Nov gap was a board expiry, not dropped data — confirmed by auditing
+  the archive for other holes rather than assuming this one was unique.
+- **The collector no longer waits out a deadline it can leave early:** SIGTERM ends the
+  collection window instead of idling to the timer.
+- [Findings v11](findings/findings-v11-oct26-nov01.md) published, carrying both TTC
+  windows, alongside the [denominator addendum](findings/addendum-2026-11-03-denominators.md)
+  whose banner names the four windows it corrects.
+
+### Changed
+- **The demo became an instrument rather than a template:** measured scale on the
+  landing page, the first measured finding stated, glyph icons replaced with real ones,
+  desktop layout breaks and the Diagnostics 404 fixed, and the replay no longer asks for
+  endpoints it holds no snapshot for.
+
+### Fixed
+- **Two early-arrival claims were retracted.** Westwood's red flag traced to a matcher
+  defect, and the Trillium early-bus reading was a terminal layover, not an early
+  departure. A span guard now stops the stop before a terminus from reading as late,
+  and the ping binder is guarded against the same terminal mis-binding.
+- The ghost-rate claim was corrected after a stop-visit ratio wrongly refuted it, and
+  the GTFS-RT TripDescriptor field table that had misled a citation was fixed.
+
 ## Week of Oct 26 – Nov 1, 2026
 
 ### Added

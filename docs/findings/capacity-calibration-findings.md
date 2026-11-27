@@ -1,10 +1,10 @@
 # Capacity assumption — empirical findings from the Aug 2026 ride-alongs
 
-> **Version:** 1 (2026-08-23; analysis of ground truth collected Aug 18–21) · **Method:** implied capacity per check-in, `counted_pax ÷ (reported_pct/100)`, over 277 ride-along check-ins (188 plausible) · **Provenance:** full source is the private repo's `docs/capacity-calibration-findings.md`; this copy is verbatim in every measurement, with internal task references removed.
+> **Version:** 2 (2026-11-27; adds the per-series seat counts checked 2026-11-25) · **Method:** implied capacity per check-in, `counted_pax ÷ (reported_pct/100)`, over 277 ride-along check-ins (188 plausible) · **Provenance:** full source is the private repo's `docs/capacity-calibration-findings.md`; this copy is verbatim in every measurement, with internal task references removed.
 
 **Date:** 2026-08-23 (analysis of ground truth collected Aug 18–21)
 **Question:** Is the reconstruction capacity assumption (65 pax standard /
-110 pax articulated) fair?
+110 pax articulated, `reconstruct_boardings.py`) fair?
 
 **Answer:** Close but measurably high — and, more importantly, **no
 fleet-level constant can be fair**, because two buses of the *same type*
@@ -70,6 +70,30 @@ are trustworthy.**
 3. Same-type vehicles behaving differently upgrades the APC audit ask:
    *MiWay should publish each vehicle's configured APC capacity and validate
    per vehicle* — identical buses demonstrably don't behave identically.
+
+## Seat counts, cited per series (2026-11-25)
+
+The denominators above (`CAP_STD=65`, `CAP_ARTIC=110`) are design capacity, not
+seats. The seat side is now generated and cited: `backend/scripts/generate_fleet_seats.py`
+holds the CPTDB citation table and writes `backend/app/data/fleet_seats.csv`
+(19 series, 503/503 buses, `seats_source` URL and `seats_checked=2026-11-25` per
+row, `seats_basis=cptdb`, exit code 1 on any disagreement with `fleet_map.csv`).
+
+**The split, weighted by buses:** standard **33.25 seats on 409 buses** (range
+29-37 by series), articulated **50.23 on 94** (range 45-53). Against the
+constants this model runs on, that is **51.2% and 45.7%**: the 65/110 figures are
+roughly double a bus's seats, i.e. crush load. Independent check: MiWay's own
+charter page (2026-05-13) publishes 33
+seats on a 40-ft bus and 52 on a 60-ft, agreeing with these means to within
+0.25 and 1.8 seats.
+
+**The standing threshold, restated in seats.** A completely full seated load on
+a standard bus is **33 aboard = 50.8% of the vendor's percentage scale**, so it
+falls inside the emitted 40-to-60 step rather than at 100%. Read the other way,
+the 40% bucket's measured median of **19 aboard is 57% of the seats**, meaning
+that bucket is still short of seats-full by about 14 seats. Any sentence in this
+doc that puts a load at a fraction of "capacity" should be read as a fraction of
+roughly twice the seats.
 
 ## Caveats
 

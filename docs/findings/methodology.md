@@ -26,7 +26,7 @@ Three measurement families, each with its own pipeline:
 | Family | Method | Example |
 |---|---|---|
 | **Schedule vs realized** | Timetable-derived trip flags and windows diffed against observed vehicle movements | School-door early departures 62% → 39% |
-| **Sensor honesty** | Manual count ÷ displayed bucket ⇒ implied thresholds, per vehicle; display-lag measured against real load changes | 74% of qualifying load moves (54 of 73) produced no display change, on 410 usable rows of 564 logged (re-derived 2026-11-21) |
+| **Sensor honesty** | Manual count ÷ displayed bucket ⇒ implied thresholds, per vehicle; display-lag measured against real load changes | 74% of qualifying load moves (54 of 73) produced no display change, on 410 usable rows of 564 logged (re-derived 2026-11-21). Supersedes the 399-check-in read of 72% (44 of 61), kept so the earlier figure stays traceable instead of vanishing |
 | **Network structure** | Feed-only arithmetic: pairings, headways, segment runtimes, stop access | 61,526 segment-pairs audited, 277 flagged |
 
 The optimizer's figures (e.g. ~9,700 rider-minutes/day) are a fourth
