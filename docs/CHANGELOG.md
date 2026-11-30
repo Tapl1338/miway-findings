@@ -16,7 +16,7 @@ collapsed into the user-visible change they produced.
 
 ### Added
 - **The poster's evidence tables got an address.** The HOSA research poster claims six tables' worth of
-  arithmetic and could only cite a site; `docs/poster-tables.md` now carries them — the
+  arithmetic and could only cite a site; `poster-tables.md` now carries them — the
   228 matched runs (22.92% vs 3.50% of rider-time at standing-room, ratio 6.56 with a 4.38–10.42 bootstrap
   interval), the 412 / 44 / 1,994 allocation split against a 10.03% base rate, the per-corridor replication,
   the cell-level concentration (76.8% of standing readings in the busiest tenth of the corridor), and the six

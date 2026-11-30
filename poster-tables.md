@@ -29,7 +29,7 @@ The join that makes this possible is the fleet register: feed vehicle ID → len
 That register is the one input an agency must publish for the method to travel. MiWay publishes
 vehicle positions and occupancy in real time; it does not publish per-vehicle capacity, so the
 register is assembled from procurement records and cross-checked elsewhere in this repo (see
-[the capacity findings](findings/capacity-calibration-findings.md) for why no single fleet-wide constant is
+[the capacity findings](docs/findings/capacity-calibration-findings.md) for why no single fleet-wide constant is
 fair).
 
 ## 2. The same run, two bus lengths — 228 scheduled runs
