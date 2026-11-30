@@ -112,7 +112,11 @@ articulated buses through the entire window — all three of its arms hold both 
 the same as 18's but the gap is far smaller, +2.3 to +6.7 points, and two things are true at once: 42's
 40-foot trips were less crowded than 18's (18.59 % against 24.50 % in the shared arm), and 42 ran mostly
 long buses anyway (108 thousand rider-hours on the articulated against 21 on the 40-foot, same arm), so
-there is less 40-foot service left for the comparison to separate.
+there is less 40-foot service left for the comparison to separate. That explanation was tested rather
+than assumed: restricted to clock hours where both lengths clear 200 rider-minutes — all twenty-four
+hours, in all three arms — the gaps are +2.52, +6.72 and +2.29, i.e. unchanged, so 42's smaller gap is
+about which bus ran and not about which hour it ran in. The same restriction cuts route 18's gap from
++21.87 to +16.90 over its thirteen matched hours, so the check is doing real work.
 
 These are different departures, not the same run under two vehicles — that is what §2 is for — so the
 numbers support the paired result rather than replacing it.
