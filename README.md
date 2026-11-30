@@ -100,6 +100,9 @@ The headline numbers above rest on full evidence tables — published, not summa
 - **[Street-level service gaps](docs/findings/street-service-gaps.md)** — 47 busy corridors ranked by activity vs night/Sunday coverage; 9 flagged with zero or near-zero evening grid.
 - **[Shared-corridor runtime audit](docs/findings/corridor-runtime-audit.md)** — where two routes book different times for the identical street: 61,526 segment-pairs audited, 277 flagged.
 
+**Crowding (who stands, and why)**
+- **[Standing room on three corridors](docs/poster-tables.md)** — the six evidence tables behind the SLC 2027 research poster: 228 matched scheduled runs where the same trip ran under a 40-foot bus (22.92% of rider-time at standing-room) and an articulated one (3.50%), the allocation share behind it (44 of the 412 runs that reached a quarter standing-room ever got the long bus, against a 10.03% base rate), per-corridor replication, cell-level concentration, and the robustness tests with the limits stated in the table rather than a footnote.
+
 **Data quality (how far the numbers can be trusted — measured, not assumed)**
 - **[The precision ceiling of vehicle-side ridership data](docs/findings/precision-ceiling.md)** — with all 8.55M APC load polls, per-route boardings top out at ±23% median accuracy no matter the method; five refinements built, five measured failures. The quantified case for tap-level data.
 - **[Corridor ridership cross-check](docs/findings/corridor-ridership-crosscheck.md)** — the measured data does *not* corroborate the Q1 2026 corridor-decline story; published so it isn't re-litigated.

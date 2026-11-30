@@ -12,6 +12,17 @@ collapsed into the user-visible change they produced.
 
 ---
 
+## Week of Nov 23–29, 2026
+
+### Added
+- **The poster's evidence tables got an address.** The HOSA research poster claims six tables' worth of
+  arithmetic and could only cite a site; `docs/poster-tables.md` now carries them — the
+  228 matched runs (22.92% vs 3.50% of rider-time at standing-room, ratio 6.56 with a 4.38–10.42 bootstrap
+  interval), the 412 / 44 / 1,994 allocation split against a 10.03% base rate, the per-corridor replication,
+  the cell-level concentration (76.8% of standing readings in the busiest tenth of the corridor), and the six
+  robustness tests with their limits. Every number was already audited against a receipt in the private repo;
+  this is the public copy of that audit, with internal references removed.
+
 ## Week of Nov 16–22, 2026
 
 ### Added
