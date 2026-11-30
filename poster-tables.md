@@ -88,21 +88,31 @@ Rider-time at standing-room, by bus length, same route, same window:
 
 | route | arm | 40-foot | articulated | gap |
 |---|---|---:|---:|---:|
-| 109 (Meadowvale Express) | 7 Sep – 23 Oct | **26.67 %** | **0.95 %** | +25.7 |
-| 18 (Derry) | 7 Sep – 23 Oct | **24.50 %** | **2.62 %** | +21.9 |
-| 103 (Hurontario Express) | 7 Sep – 23 Oct | **23.46 %** | **4.94 %** | +18.5 |
-| 109 | 17 Aug – 6 Sep | 22.98 % | 0.00 % | +23.0 |
-| 109 | 26 Oct – 12 Nov | 22.61 % | 0.99 % | +21.6 |
-| 103 | 17 Aug – 6 Sep | 22.90 % | 3.49 % | +19.4 |
-| 2 (Hurontario) | 7 Sep – 23 Oct | 31.49 % | 19.04 % | +12.5 |
+| 109 (Meadowvale Express) | 7 Sep – 23 Oct | **26.67 %** | **0.95 %** | +25.72 |
+| 18 (Derry) | 7 Sep – 23 Oct | **24.50 %** | **2.62 %** | +21.87 |
+| 103 (Hurontario Express) | 7 Sep – 23 Oct | **23.46 %** | **4.94 %** | +18.53 |
+| 109 | 17 Aug – 6 Sep | 22.98 % | 0.00 % | +22.98 |
+| 109 | 26 Oct – 12 Nov | 22.61 % | 0.99 % | +21.62 |
+| 103 | 17 Aug – 6 Sep | 22.90 % | 3.49 % | +19.41 |
+| 2 (Hurontario) | 7 Sep – 23 Oct | 31.49 % | 19.04 % | +12.45 |
 | 17 (Hurontario) | 7 Sep – 23 Oct | 6.80 % | — (81 trip-days, 0.00 %) | n/a |
-| 26 | 7 Sep – 23 Oct | 17.58 % | 11.75 % | +5.8 |
-| 66 | 7 Sep – 23 Oct | 34.81 % | 11.80 % | +23.0 |
+| 42 (Derry – Hurontario) | 7 Sep – 23 Oct | 18.59 % | 11.88 % | +6.71 |
+| 42 | 17 Aug – 6 Sep | 17.89 % | 15.37 % | +2.52 |
+| 42 | 26 Oct – 12 Nov | 13.10 % | 10.83 % | +2.27 |
+| 26 | 7 Sep – 23 Oct | 17.58 % | 11.75 % | +5.83 |
+| 66 | 7 Sep – 23 Oct | 34.81 % | 11.80 % | +23.01 |
 
 Same direction as the paired gap on all three poster corridors, and on the two other routes that share
 their streets. It is **not a law**, and the exceptions are printed rather than left out: route 26 in the
 26 Oct – 12 Nov arm reads 10.50 % on 40-foot against 16.59 % on articulated, and route 66 in the
 17 Aug – 6 Sep arm reads 9.00 % against 19.73 %. On those two the long bus stood **more**.
+
+Route 42 is the case worth reading against 18, because it is the one comparison route that kept its
+articulated buses through the entire window — all three of its arms hold both lengths. The direction is
+the same as 18's but the gap is far smaller, +2.3 to +6.7 points, and two things are true at once: 42's
+40-foot trips were less crowded than 18's (18.59 % against 24.50 % in the shared arm), and 42 ran mostly
+long buses anyway (108 thousand rider-hours on the articulated against 21 on the 40-foot, same arm), so
+there is less 40-foot service left for the comparison to separate.
 
 These are different departures, not the same run under two vehicles — that is what §2 is for — so the
 numbers support the paired result rather than replacing it.
