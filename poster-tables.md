@@ -1,6 +1,6 @@
 # Standing room on three corridors — the tables behind the SLC 2027 poster
 
-> **Version:** 1 (2026-11-29) · **Method:** standing-room read from MiWay's own published occupancy status, joined to the fleet register by vehicle, weighted by riders aboard; the paired comparison matches scheduled runs that both bus lengths served · **Provenance:** the working notes, scripts and number-by-number audit live in the private project repo (`docs/poster/`, `docs/runs/`); this page carries the numbers and the arithmetic, with internal references removed.
+> **Version:** 2 (2026-11-30) · **Method:** standing-room read from MiWay's own published occupancy status, joined to the fleet register by vehicle, weighted by riders aboard; the paired comparison matches scheduled runs that both bus lengths served · **Provenance:** the working notes, scripts and number-by-number audit live in the private project repo (`docs/poster/`, `docs/runs/`); this page carries the numbers and the arithmetic, with internal references removed.
 
 **Window:** 17 August – 12 November 2026. Routes 109, 18 and 103.
 **Question:** does the bus a rider is given decide how long they stand?
@@ -18,9 +18,9 @@ weakness, the weakness is in the table rather than in a footnote.
 
 | quantity | value | how it is measured |
 |---|---|---|
-| snapshots archived | 511 | a collector polls the GTFS-Realtime feed every 30 seconds and stores each response whole |
-| polls | 178,612 | one per vehicle per snapshot |
-| observations | 38.5 million | one per vehicle per 11 m of travel, derived from observed positions |
+| snapshots archived | 511 | one archive file per run of the collector, holding a window of polls (178,612 / 511 ≈ 349 polls per file) |
+| polls | 178,612 | one whole feed response, each carrying 200–350 vehicle records (36.3 M observations / 178,612 polls ≈ 203 buses in service at an instant) |
+| observations | 38.5 million | one vehicle record per poll; 38.5 M / 178,612 ≈ 215 buses reporting per poll |
 | buses seen | 503 | 409 forty-foot (65 places, 33 seated) and 94 articulated (110 places, 52 seated) |
 | standing-room | MiWay status 3 or above | the vendor's own label; no calibration factor of ours enters it |
 | rider-time | weighted by riders aboard | a minute with 40 riders aboard counts 40 times a minute with one |
@@ -79,6 +79,50 @@ silently redrawing a different figure.
 Same direction on all three, with the corridor-level gap between 19.2 and 21.0 points. The pooled
 figure is not an artefact of one busy corridor dominating the set.
 
+### A second cut: the whole route, by bus length
+
+§2 holds the run and changes the bus; this cut does the opposite — it holds the **route and the calendar**
+and lets the departure differ. It needs no matched set and no corridor definition, so it is the version to
+quote when the question is whether the long bus helped on a whole route rather than on one scheduled run.
+Rider-time at standing-room, by bus length, same route, same window:
+
+| route | arm | 40-foot | articulated | gap |
+|---|---|---:|---:|---:|
+| 109 (Meadowvale Express) | 7 Sep – 23 Oct | **26.67 %** | **0.95 %** | +25.7 |
+| 18 (Derry) | 7 Sep – 23 Oct | **24.50 %** | **2.62 %** | +21.9 |
+| 103 (Hurontario Express) | 7 Sep – 23 Oct | **23.46 %** | **4.94 %** | +18.5 |
+| 109 | 17 Aug – 6 Sep | 22.98 % | 0.00 % | +23.0 |
+| 109 | 26 Oct – 12 Nov | 22.61 % | 0.99 % | +21.6 |
+| 103 | 17 Aug – 6 Sep | 22.90 % | 3.49 % | +19.4 |
+| 2 (Hurontario) | 7 Sep – 23 Oct | 31.49 % | 19.04 % | +12.5 |
+| 17 (Hurontario) | 7 Sep – 23 Oct | 6.80 % | — (81 trip-days, 0.00 %) | n/a |
+| 26 | 7 Sep – 23 Oct | 17.58 % | 11.75 % | +5.8 |
+| 66 | 7 Sep – 23 Oct | 34.81 % | 11.80 % | +23.0 |
+
+Same direction as the paired gap on all three poster corridors, and on the two other routes that share
+their streets. It is **not a law**, and the exceptions are printed rather than left out: route 26 in the
+26 Oct – 12 Nov arm reads 10.50 % on 40-foot against 16.59 % on articulated, and route 66 in the
+17 Aug – 6 Sep arm reads 9.00 % against 19.73 %. On those two the long bus stood **more**.
+
+These are different departures, not the same run under two vehicles — that is what §2 is for — so the
+numbers support the paired result rather than replacing it.
+
+**Did the artics cluster into particular weeks?** No. The collector logged **71 distinct articulated buses
+on route 18, 61 on 103 and 54 on 109**. On 18 they run every week from 7 September to 23 October
+(72–88 % of the route's rider-time each week) and never before or after; on 103 every week to 23 October
+(39 % of rider-time in the first full week, 13 % in the last); on 109 every week of the window, but thinly
+(1.5–3.7 % of rider-time inside the arm, 6.7–12.6 % after it). Every arm that carries a within-arm
+comparison therefore has both lengths in each of its weeks: 18 and 103 both run artics in all seven weeks
+from 7 September to 23 October, and 103 also ran them through its 17 Aug – 6 Sep arm. The one arm that
+does not is visible in the table above rather than smoothed over — **103 has no articulated vehicle at all
+between 26 October and 12 November**, so that arm contributes a 40-foot figure (20.30 %) and no gap. The
+paired gap in §2 is still not a comparison of two disjoint calendars, but the honest version of that
+sentence is the week-by-week one, not "every arm". The residual weakness is unequal exposure rather than
+timing: on 109 the articulated side of this cut rests on 1–4 % of rider-time.
+
+Derived by `route_type_split.py --routes 18,103,109,2,17,26,66` from the per-route trip tables, and by
+`route_type_split.py --vehicles 18,103,109` from the snapshots for the vehicle counts.
+
 ## 5. Where it concentrates
 
 | quantity | value |
@@ -101,6 +145,7 @@ minutes, and two-thirds of the corridor never sees a standing reading at all. An
 | day-sign test (per date, is the short bus worse?) | short bus worse on **75 of 80 dates** |
 | seat rule instead of the vendor label, k = 0.75, same 228 runs | **14.72 % vs 3.70 %** — same direction, smaller gap (11.0 points) |
 | seat rule with two seats priced as unusable (strollers, carts, wheelchair bay) | **20.38 % vs 5.00 %** — moves toward the label, still below it |
+| seat rule with five seats priced as unusable (strollers, carts, wheelchair bay, bags) | **33.15 % vs 11.08 %** — gap **22.1 points**, just above the label's 19.4 |
 | tighter rider-minute floor (500 rider-minutes) | 184 runs, **25.01 % vs 3.81 %** |
 | hour matching, on the same 228 runs | gap holds |
 
@@ -113,14 +158,17 @@ Two limits are structural and are stated on the board rather than hidden here:
   a 33-seat bus at the shipped calibration (k = 0.75), and the crossover to the seats-fill rule sits
   at k ≈ 0.85, inside the calibration band this project carries (0.725 – 0.909). That is why the
   board prints the vendor's label as the headline and the seat rule as a clause with its k attached.
-- **Coverage.** Of scheduled runs, **0.50 %** are verifiable absences (127 runs) and **7.0 %** sit in
-  windows where no poll landed, so their occupancy is unknown. Uncovered windows are almost entirely
-  inside blind polling rather than inside service failures.
+- **Coverage.** Of **25,521** scheduled runs on the three corridors over the 88-day window, **0.50 %**
+  are verifiable absences (127 runs) and **7.0 %** (1,776 runs) sit in windows where no poll landed, so
+  their occupancy is unknown. Uncovered windows are almost entirely inside blind polling rather than
+  inside service failures. This base is the corridor's scheduled runs; the 1,994 in §3 is the subset
+  with a measured 40-foot run, and it is not the denominator of these two rates.
 
 ## 7. Reproducing it
 
-1. Poll `https://www.miway.ca/gtfsrt/` (vehicle positions + occupancy) every 30 seconds; store each
-   response. One window of 88 days produces about 500 snapshots and 180,000 polls.
+1. Poll `https://www.miway.ca/gtfsrt/` (vehicle positions + occupancy) every 30 seconds while the
+   collector is running; archive each response into a running snapshot file. One window of 88 days
+   produces about 500 snapshot files holding about 180,000 polls — 178,612 / 511 ≈ 349 polls per file.
 2. Resolve feed vehicle IDs to physical buses and their capacity, places and seat count.
 3. Read standing-room as status 3 or above. Weight every reading by riders aboard.
 4. Keep scheduled runs served by both a forty-foot and an articulated vehicle. Compare those runs

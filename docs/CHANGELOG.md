@@ -12,6 +12,17 @@ collapsed into the user-visible change they produced.
 
 ---
 
+## Week of Nov 30 – Dec 6, 2026
+
+### Added
+- **The tables page gained a whole-route cut, and a calendar check on the long buses.** `poster-tables.md`
+  §4 now prints standing-room on 40-foot against articulated trips for the same route and the same days
+  (109: 26.67 % vs 0.95 %; 18: 24.50 vs 2.62; 103: 23.46 vs 4.94), with the two arms that reverse printed
+  alongside rather than dropped, and the vehicle-level check behind it: 71 distinct articulated buses on
+  18, 61 on 103, 54 on 109, with both lengths present in every week of every arm — so the paired gap is not
+  a comparison of two disjoint calendars. `route_type_split.py` reproduces the split from the per-route
+  tables and the vehicle counts from the snapshots (`--vehicles`).
+
 ## Week of Nov 23–29, 2026
 
 ### Added
